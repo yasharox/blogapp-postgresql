@@ -4,6 +4,8 @@ package com.yash0x.blogapp.security;
 import com.yash0x.blogapp.entity.User;
 import com.yash0x.blogapp.repository.UserRepository;
 
+import jakarta.servlet.DispatcherType;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -25,7 +27,7 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() { // returns an object that implements PasswordEncoder interface
         return new BCryptPasswordEncoder(); // creates a BCrypt password encoder -> Implements passwordEncoder Interface
-                                            // return -> sends object to spring
+        // return -> sends object to spring
     }
 
 
@@ -65,6 +67,9 @@ public class SecurityConfig {
                 // requestMatchers() identifies the URL patterns to which the rule applies.
                 // permitAll() allows everyone to access those URLs, including unauthenticated visitors.
 
+                // Allow Spring Boot error dispatches.
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
                 // Public pages and static resources.
                 .requestMatchers("/login","/register","/error","/css/**" ).permitAll()
 
@@ -73,7 +78,7 @@ public class SecurityConfig {
                 .hasAnyRole("AUTHOR", "ADMIN")
 
                 .requestMatchers( HttpMethod.POST,"/newpost","/posts", "/posts/*/update", "/posts/*/delete",
-                                                            "/posts/*/comments/*/update", "/posts/*/comments/*/delete")
+                        "/posts/*/comments/*/update", "/posts/*/comments/*/delete")
                 .hasAnyRole("AUTHOR", "ADMIN")
 
                 // Public comment submission.
