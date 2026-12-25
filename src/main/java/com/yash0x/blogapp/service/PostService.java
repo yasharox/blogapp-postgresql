@@ -145,7 +145,8 @@ public class PostService {
 
         // Run the existing search and filtering query.
         Page<Post> posts = postRepository.searchPosts(
-                search == null || search.isBlank() ? null : search.trim(),
+//                search == null || search.isBlank() ? null : search.trim(),
+                search == null || search.isBlank() ? "" : search.trim(),
                 authorId,
                 tagIds != null && !tagIds.isEmpty(),
                 selectedTags,

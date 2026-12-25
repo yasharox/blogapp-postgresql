@@ -13,3 +13,14 @@ cookies.txt
 login-response.txt
 /login.html
 /author-login.html
+
+# Database migration files
+migration.load
+migration.load.save
+
+# Local migration tools
+pgloader.jar
+
+# Local environment secrets
+.env
+.env.*
