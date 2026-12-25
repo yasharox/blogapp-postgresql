@@ -64,10 +64,10 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(auth -> auth
 
-                // requestMatchers() identifies the URL patterns to which the rule applies.
-                // permitAll() allows everyone to access those URLs, including unauthenticated visitors.
+                // requestMatchers() -identifies the URL patterns to which the rule applies.
+                // permitAll() - allows everyone to access those URLs, including unauthenticated visitors.
 
-                // Allow Spring Boot error dispatches.
+                // Allows error dispatches to proceed without authentication.
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 
                 // Public pages and static resources.
@@ -142,3 +142,5 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
+// updated

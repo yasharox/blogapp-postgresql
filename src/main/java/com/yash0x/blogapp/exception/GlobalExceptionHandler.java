@@ -14,7 +14,7 @@ import org.springframework.web.servlet.ModelAndView;
 import java.util.HashMap;
 import java.util.Map;
 
-@ControllerAdvice
+@ControllerAdvice  // tells Spring: This class provides common functionality to multiple controllers.
 public class GlobalExceptionHandler {
 
     // Handle validation errors.

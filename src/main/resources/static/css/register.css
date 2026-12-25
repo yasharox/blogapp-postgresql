@@ -1,63 +1,94 @@
-
-/* Page layout */
+    /* Page layout */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
     margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+
 }
 
 /* Registration form container */
 .register-container {
-    background: white;
+    max-width: 900px;
+    min-height: 600px;
+    margin: 40px auto;
     padding: 30px;
-    width: 350px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border: 1px solid #cccccc;
+    /*border-radius: 8px;*/
 }
 
 /* Heading */
 h1 {
-    text-align: center;
-    margin-bottom: 25px;
+    margin-top: 65px;
+    margin-bottom: 35px;
+    font-size: 32px;
+    font-weight: normal;
+}
+
+/* Registration form layout */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Form groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
 }
 
 /* Form labels */
 label {
-    display: block;
-    margin-bottom: 6px;
+    font-size: 14px;
 }
 
 /* Form inputs */
-input {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 18px;
-    box-sizing: border-box;
+.register-form input {
+    width: 180px;
+    padding: 9px;
+    border: 1px solid #777777;
+    font-size: 14px;
 }
 
 /* Submit button */
-button {
-    width: 100%;
-    padding: 11px;
-    background-color: #333;
-    color: white;
-    border: none;
+.register-form button {
+    margin-top: 7px;
+    padding: 12px 30px;
+    background-color: white;
+    border: 1px solid #333333;
     cursor: pointer;
+}
+
+.register-form button:hover {
+    background-color: #eeeeee;
 }
 
 /* Error message */
 .message {
-    text-align: center;
     margin-bottom: 15px;
-    color: red;
+    font-size: 14px;
+}
+
+.error {
+    color: #d32f2f;
 }
 
 /* Login link */
-.login-link {
-    text-align: center;
-    margin-top: 20px;
+.register-link {
+    margin-top: 22px;
+    font-size: 13px;
+    color: #777777;
+}
+
+.register-link a {
+    color: #4a9bd8;
+    text-decoration: none;
+}
+
+.register-link a:visited {
+    color: #4a9bd8;
 }
